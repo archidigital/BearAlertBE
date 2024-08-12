@@ -1,0 +1,73 @@
+import express, { Application } from "express";
+import { Action, useContainer, useExpressServer } from "routing-controllers";
+import Container from "typedi";
+import { ENVIRONMENT, PORT } from "./config/environment";
+import { DatabaseModule } from "../database/database.module";
+
+import { CustomErrorHandler } from "../api/exceptions/CustomErrorHandler";
+
+export class AppModule {
+    private _app: Application;
+
+    constructor() {
+        this._app = express();
+    }
+
+    private initializeMiddlewares(): void {
+        // test backend project
+        this.app.get("/", (req, res) => {
+            res.send("Up and running");
+        });
+
+        this._app.use(express.json({ limit: "5mb" }));
+        this._app.use(express.urlencoded({ extended: false }));
+
+        // session
+        this._app.set("trust proxy", 1);
+    }
+
+    private async initializeDatabase(): Promise<void> {
+        if (ENVIRONMENT === "test") return; // Database configured in TestModule
+
+        try {
+            const dbModule = new DatabaseModule(DatabaseModule.OPTIONS);
+            await dbModule.initializeDataSource();
+            console.log(">> connected to main db");
+        } catch (e) {
+            console.log("ERROR connecting to main db", JSON.stringify(e));
+        }
+    }
+
+    private injectDependencies(): void {
+        useContainer(Container);
+
+        //** services */
+
+
+        //** controllers */
+        useExpressServer(this._app, {
+            routePrefix: "/api/v1",
+            controllers: [
+
+            ],
+            defaultErrorHandler: false,
+            middlewares: [CustomErrorHandler],
+        });
+    }
+
+    public get app(): Application {
+        return this._app;
+    }
+
+    public async bootstrapApplication(): Promise<void> {
+        await this.initializeDatabase();
+        this.initializeMiddlewares();
+        this.injectDependencies();
+    }
+
+    public listen(): void {
+        this._app.listen(PORT, () => {
+            console.log(`[server]: Server is running at http://localhost:${PORT} (${new Date().toLocaleString()})`);
+        });
+    }
+}
