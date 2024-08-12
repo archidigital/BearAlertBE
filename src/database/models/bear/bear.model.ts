@@ -11,6 +11,9 @@ export class BearModel extends BaseModel {
     @CreateDateColumn()
     CreatedAt: Date;
 
+    @Column({ type: "timestamptz" })
+    SpottedAt: Date;
+
     @Column({ type: "decimal", precision: 8, scale: 6, transformer: new ColumnNumericTransformer() })
     Lat: number;
 

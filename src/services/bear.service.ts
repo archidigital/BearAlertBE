@@ -23,10 +23,11 @@ export class BearService implements IBearService {
         bear.Description = newBear.description;
         bear.Lat = newBear.location.lat;
         bear.Lng = newBear.location.lng;
+        bear.SpottedAt = new Date(newBear.dateTime);
 
         const bearDB = await this._dataSource.getRepository(BearModel).save(bear);
         return {
-            addedAt: bearDB.CreatedAt.toJSON(),
+            spottedAt: bearDB.SpottedAt.toJSON(),
             description: bearDB.Description,
             location: {
                 lat: bearDB.Lat,
@@ -43,7 +44,7 @@ export class BearService implements IBearService {
     public async findAll(): Promise<BearDto[]> {
         const bears = await this._dataSource.getRepository(BearModel).find();
         return bears.map(m => ({
-            addedAt: m.CreatedAt.toJSON(),
+            spottedAt: m.CreatedAt.toJSON(),
             description: m.Description,
             location: {
                 lat: m.Lat,

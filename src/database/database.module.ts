@@ -3,6 +3,7 @@ import { CONFIG_POSTGRES, ENVIRONMENT } from "../application/config/environment"
 import { SeederOptions } from "typeorm-extension";
 import { BearModel } from "./models/bear/bear.model";
 import { BearModel1723457779910 } from "./migrations/1723457779910-BearModel";
+import { BearSpottedAt1723464413543 } from "./migrations/1723464413543-BearSpottedAt";
 
 // https://www.postgresql.org/docs/10/errcodes-appendix.html
 export enum DBErrorCode {
@@ -20,7 +21,8 @@ export class DatabaseModule {
         password: CONFIG_POSTGRES.password,
         database: CONFIG_POSTGRES.database,
         migrations: [
-            BearModel1723457779910
+            BearModel1723457779910,
+            BearSpottedAt1723464413543
         ],
         logging: false,
         ssl: ENVIRONMENT === "production",
