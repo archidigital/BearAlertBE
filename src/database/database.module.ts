@@ -1,6 +1,8 @@
 import { DataSource, DataSourceOptions } from "typeorm";
 import { CONFIG_POSTGRES, ENVIRONMENT } from "../application/config/environment";
 import { SeederOptions } from "typeorm-extension";
+import { BearModel } from "./models/bear/bear.model";
+import { BearModel1723457779910 } from "./migrations/1723457779910-BearModel";
 
 // https://www.postgresql.org/docs/10/errcodes-appendix.html
 export enum DBErrorCode {
@@ -18,11 +20,12 @@ export class DatabaseModule {
         password: CONFIG_POSTGRES.password,
         database: CONFIG_POSTGRES.database,
         migrations: [
-
+            BearModel1723457779910
         ],
         logging: false,
         ssl: ENVIRONMENT === "production",
         entities: [
+            BearModel
         ],
         seeds: []
     };

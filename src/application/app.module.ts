@@ -5,6 +5,8 @@ import { ENVIRONMENT, PORT } from "./config/environment";
 import { DatabaseModule } from "../database/database.module";
 
 import { CustomErrorHandler } from "../api/exceptions/CustomErrorHandler";
+import { BearService } from "../services/bear.service";
+import { BearController } from "../api/controllers/bear.controller";
 
 export class AppModule {
     private _app: Application;
@@ -42,13 +44,13 @@ export class AppModule {
         useContainer(Container);
 
         //** services */
-
+        Container.set("bearService", Container.get(BearService));
 
         //** controllers */
         useExpressServer(this._app, {
             routePrefix: "/api/v1",
             controllers: [
-
+                BearController
             ],
             defaultErrorHandler: false,
             middlewares: [CustomErrorHandler],
