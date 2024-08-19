@@ -1,14 +1,15 @@
-import { DataSource } from "typeorm";
+import { Between, DataSource, FindOperator } from "typeorm";
 import { BearDto, CreateBearDto } from "../business/DTO/bear/bear.dto";
 import { DatabaseModule } from "../database/database.module";
 import { BearModel } from "../database/models/bear/bear.model";
 import { Service } from "typedi";
 import { RestResponseDto } from "../business/DTO/rest-response.dto";
 import { BearVoteModel } from "../database/models/bear/bear-votes.model";
+import dayjs from "dayjs";
 
 
 export interface IBearService {
-    findAll(): Promise<BearDto[]>;
+    findAll(body: { selectedFilter: string }): Promise<BearDto[]>;
     create(newBear: CreateBearDto): Promise<BearDto>;
     thumbs(userUid: string, bearUid: string, direction: "up" | "down"): Promise<RestResponseDto>;
 }
@@ -20,6 +21,13 @@ export class BearService implements IBearService {
     constructor() {
         this._dataSource = DatabaseModule.dataSource;
     }
+
+    private BetweenDates = (from: Date, to: Date): FindOperator<Date> =>
+        Between(
+            dayjs(from, "YYYY-MM-DD HH:MM:SS").toDate(),
+            dayjs(to, "YYYY-MM-DD HH:MM:SS").toDate(),
+        );
+
 
     public async create(newBear: CreateBearDto): Promise<BearDto> {
         const bear = new BearModel();
@@ -45,10 +53,41 @@ export class BearService implements IBearService {
         }
     }
 
-    public async findAll(): Promise<BearDto[]> {
+
+
+    public async findAll(body: { selectedFilter: string }): Promise<BearDto[]> {
+        let from: Date = new Date();
+        let to: Date = new Date();
+        switch (body.selectedFilter) {
+            case "Astazi": {
+                from = dayjs(new Date()).startOf("day").toDate();
+                to = dayjs(new Date()).endOf("day").toDate();
+            } break;
+            case "Ultima saptamana": {
+                from = dayjs(new Date()).subtract(7, "days").startOf("day").toDate();
+                to = dayjs(new Date()).endOf("day").toDate();
+            } break;
+            case "Ultimele 2 saptamani": {
+                from = dayjs(new Date()).subtract(14, "days").startOf("day").toDate();
+                to = dayjs(new Date()).endOf("day").toDate();
+            } break;
+            case "Ultima luna": {
+                from = dayjs(new Date()).subtract(1, "month").startOf("day").toDate();
+                to = dayjs(new Date()).endOf("day").toDate();
+            } break;
+            case "Ultimele 3 luni": {
+                from = dayjs(new Date()).subtract(3, "month").startOf("day").toDate();
+                to = dayjs(new Date()).endOf("day").toDate();
+            } break;
+        }
+
+
         const bears = await this._dataSource.getRepository(BearModel).find({
             relations: {
                 Votes: true
+            },
+            where: {
+                SpottedAt: this.BetweenDates(from, to)
             }
         });
 

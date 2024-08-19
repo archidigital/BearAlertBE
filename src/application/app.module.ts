@@ -9,6 +9,7 @@ import { BearService } from "../services/bear.service";
 import { BearController } from "../api/controllers/bear.controller";
 import { UserController } from "../api/controllers/user.controller";
 import { UserService } from "../services/user.service";
+import dayjs from "dayjs";
 
 export class AppModule {
     private _app: Application;

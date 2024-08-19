@@ -13,8 +13,8 @@ export class BearController {
     constructor(@Inject("bearService") protected _bearService: IBearService) { }
 
     @Post("/list")
-    public async listAllBears(): Promise<BearDto[]> {
-        return this._bearService.findAll();
+    public async listAllBears(@Body() body: { selectedFilter: string }): Promise<BearDto[]> {
+        return this._bearService.findAll(body);
     }
 
     @Post()
