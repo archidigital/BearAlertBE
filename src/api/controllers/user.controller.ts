@@ -1,7 +1,7 @@
-import { Body, JsonController, Param, Post, UseBefore } from "routing-controllers";
+import { Body, Get, JsonController, Param, Post, UseBefore } from "routing-controllers";
 import { ExternalAuthMiddleware } from "../middlewares/external-auth.middleware";
 import { Inject, Service } from "typedi";
-import { UserInfo } from "../../business/DTO/user/user.dto";
+import { UserInfo, UserInfoDto, UserSettingsDto } from "../../business/DTO/user/user.dto";
 import { RestResponseDto } from "../../business/DTO/rest-response.dto";
 import { IUserService } from "../../services/user.service";
 
@@ -27,5 +27,26 @@ export class UserController {
         return {
             success: success,
         }
+    }
+
+    @Post("/:userUid/disable-notifications")
+    public async disableNotifications(@Param("userUid") userUid: string): Promise<RestResponseDto<string>> {
+        const success = await this._userService.disableNotifications(userUid);
+        return {
+            success: success,
+        }
+    }
+
+    @Post("/:userUid/update-settings")
+    public async updateSettings(@Param("userUid") userUid: string, @Body({ validate: true }) body: UserSettingsDto): Promise<RestResponseDto<string>> {
+        const success = await this._userService.updateSettings(userUid, body.radius);
+        return {
+            success: success,
+        }
+    }
+
+    @Get("/:userUid")
+    public async getUserInfo(@Param("userUid") userUid: string): Promise<UserInfoDto> {
+        return await this._userService.getUserInfo(userUid);
     }
 }

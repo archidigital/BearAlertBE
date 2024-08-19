@@ -18,7 +18,7 @@ export class BearController {
     }
 
     @Post()
-    public async createBear(@Body() newBear: CreateBearDto): Promise<BearDto> {
+    public async createBear(@Body({ validate: true }) newBear: CreateBearDto): Promise<BearDto> {
         return await this._bearService.create(newBear);
     }
 

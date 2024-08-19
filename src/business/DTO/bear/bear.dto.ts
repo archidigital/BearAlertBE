@@ -1,3 +1,5 @@
+import { MaxLength } from "class-validator";
+
 export type BearDto = {
     uid: string;
     description: string;
@@ -12,12 +14,13 @@ export type BearDto = {
     spottedAt: string; // JSON date
 };
 
-export type CreateBearDto = {
+export class CreateBearDto {
+    @MaxLength(5000)
     description: string;
     location: {
         lat: number;
         lng: number;
-    },
+    };
     dateTime: number;
     userUid: string;
 };
