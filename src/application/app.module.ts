@@ -7,6 +7,8 @@ import { DatabaseModule } from "../database/database.module";
 import { CustomErrorHandler } from "../api/exceptions/CustomErrorHandler";
 import { BearService } from "../services/bear.service";
 import { BearController } from "../api/controllers/bear.controller";
+import { UserController } from "../api/controllers/user.controller";
+import { UserService } from "../services/user.service";
 
 export class AppModule {
     private _app: Application;
@@ -45,12 +47,13 @@ export class AppModule {
 
         //** services */
         Container.set("bearService", Container.get(BearService));
+        Container.set("userService", Container.get(UserService));
 
         //** controllers */
         useExpressServer(this._app, {
             routePrefix: "/api/v1",
             controllers: [
-                BearController
+                BearController, UserController
             ],
             defaultErrorHandler: false,
             middlewares: [CustomErrorHandler],
