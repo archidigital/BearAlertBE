@@ -13,9 +13,7 @@ export class AuthController {
 
     @Post()
     public async authenticateUser(@Body() userInfo: UserInfo): Promise<RestResponseDto<{ authToken: string }>> {
-        console.log("userInfo:", userInfo);
         const authToken = await this._userService.authenticateUser(userInfo);
-        console.log("authToken:", authToken);
         return {
             success: true,
             response: { authToken: authToken }

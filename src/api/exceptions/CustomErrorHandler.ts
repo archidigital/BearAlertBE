@@ -54,7 +54,6 @@ export class CustomErrorHandler implements ExpressErrorMiddlewareInterface {
         } else {
 
             const status = error.httpCode ?? 500;
-            console.log("error.name + message:", error.name, error.message);
             response.status(status).json({ success: false, message: error.name, errorList: [error.message] } as RestResponseDto);
         }
     }
