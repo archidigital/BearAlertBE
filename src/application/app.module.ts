@@ -1,5 +1,5 @@
 import express, { Application } from "express";
-import { Action, useContainer, useExpressServer } from "routing-controllers";
+import { useContainer, useExpressServer } from "routing-controllers";
 import Container from "typedi";
 import { ENVIRONMENT, PORT } from "./config/environment";
 import { DatabaseModule } from "../database/database.module";
@@ -9,7 +9,6 @@ import { BearService } from "../services/bear.service";
 import { BearController } from "../api/controllers/bear.controller";
 import { UserController } from "../api/controllers/user.controller";
 import { UserService } from "../services/user.service";
-import dayjs from "dayjs";
 import { DeviceLogsService } from "../services/device-logs.service";
 import { WebhookController } from "../api/controllers/webhook.controller";
 

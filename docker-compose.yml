@@ -2,9 +2,15 @@ version: "3.6"
 services:
     postgresqlDB:
         image: postgres:latest
-        container_name: ajw_postgres_container
+        container_name: bear_alert_postgres_container
         restart: always
         ports:
-            - 5432:5432
+            - 5436:5432
         env_file:
             - ./.env
+    adminerGUI:
+        image: adminer
+        container_name: bear_alert_adminer_container
+        restart: always
+        ports:
+            - 8027:8080
