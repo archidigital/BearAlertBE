@@ -1,4 +1,4 @@
-import { Body, JsonController, Param, Post, Req, UseBefore } from "routing-controllers";
+import { Body, JsonController, Post, Req, UseBefore } from "routing-controllers";
 import { Service, Inject } from "typedi";
 import { IDeviceLogsService } from "../../services/device-logs.service";
 import { DeviceLogDto } from "../../business/DTO/logs/device-log.dto";

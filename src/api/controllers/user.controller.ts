@@ -1,6 +1,6 @@
-import { Body, Get, JsonController, Param, Post, Req, UseBefore } from "routing-controllers";
+import { Body, Get, JsonController, Post, Req, UseBefore } from "routing-controllers";
 import { Inject, Service } from "typedi";
-import { UserInfo, UserInfoDto, UserSettingsDto } from "../../business/DTO/user/user.dto";
+import { UserInfoDto, UserSettingsDto } from "../../business/DTO/user/user.dto";
 import { RestResponseDto } from "../../business/DTO/rest-response.dto";
 import { IUserService } from "../../services/user.service";
 import { AuthMiddleware } from "../middlewares/auth.middleware";
