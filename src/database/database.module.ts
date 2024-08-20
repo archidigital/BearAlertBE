@@ -35,7 +35,6 @@ export class DatabaseModule {
             UserModelOS1724142970187
         ],
         logging: false,
-        ssl: ENVIRONMENT === "production",
         entities: [
             BearModel,
             UserModel,

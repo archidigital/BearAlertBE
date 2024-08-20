@@ -2,7 +2,7 @@
 module.exports = {
     apps: [
         {
-            script: "bundle/bundle.js",
+            script: "bundle.js",
             name: "main-app"
         }
     ]
