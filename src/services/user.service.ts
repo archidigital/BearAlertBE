@@ -23,6 +23,7 @@ export class UserService implements IUserService {
     public async upsertUserInfo(userInfo: UserInfo): Promise<string> {
         const user = new UserModel();
         user.DeviceID = userInfo.deviceId;
+        user.OS = userInfo.os;
 
         const test = await this._dataSource.getRepository(UserModel).upsert(user, { conflictPaths: ["DeviceID"] });
         return test.identifiers[0].UUID;

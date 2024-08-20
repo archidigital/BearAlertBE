@@ -2,6 +2,7 @@ import { Max, Min } from "class-validator";
 
 export type UserInfo = {
     deviceId: string;
+    os: string;
 };
 
 export type UserInfoDto = {

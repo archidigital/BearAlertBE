@@ -17,4 +17,7 @@ export class UserModel extends BaseModel {
 
     @Column({ default: false })
     AlertsEnabled: boolean;
+
+    @Column({ default: "ios" })
+    OS: string;
 }

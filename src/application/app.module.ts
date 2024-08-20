@@ -10,6 +10,8 @@ import { BearController } from "../api/controllers/bear.controller";
 import { UserController } from "../api/controllers/user.controller";
 import { UserService } from "../services/user.service";
 import dayjs from "dayjs";
+import { DeviceLogsService } from "../services/device-logs.service";
+import { WebhookController } from "../api/controllers/webhook.controller";
 
 export class AppModule {
     private _app: Application;
@@ -49,12 +51,13 @@ export class AppModule {
         //** services */
         Container.set("bearService", Container.get(BearService));
         Container.set("userService", Container.get(UserService));
+        Container.set("deviceLogsService", Container.get(DeviceLogsService));
 
         //** controllers */
         useExpressServer(this._app, {
             routePrefix: "/api/v1",
             controllers: [
-                BearController, UserController
+                BearController, UserController, WebhookController
             ],
             defaultErrorHandler: false,
             middlewares: [CustomErrorHandler],
