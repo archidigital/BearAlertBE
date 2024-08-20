@@ -60,6 +60,7 @@ export class BearService implements IBearService {
         let to: Date = new Date();
         switch (body.selectedFilter) {
             case "Astazi": {
+                // TODO: test with start of day bears
                 from = dayjs(new Date()).startOf("day").toDate();
                 to = dayjs(new Date()).endOf("day").toDate();
             } break;
@@ -92,7 +93,7 @@ export class BearService implements IBearService {
         });
 
         return bears.map(m => ({
-            spottedAt: m.CreatedAt.toJSON(),
+            spottedAt: m.SpottedAt.toJSON(),
             description: m.Description,
             location: {
                 lat: m.Lat,
