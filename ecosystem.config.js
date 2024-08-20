@@ -3,7 +3,7 @@ module.exports = {
     apps: [
         {
             script: "bundle.js",
-            name: "main-app"
+            name: "bear-alert-app"
         }
     ]
 };
