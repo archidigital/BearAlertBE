@@ -12,6 +12,6 @@ export type UserInfoDto = {
 
 export class UserSettingsDto {
     @Min(1, { message: "Raza minima este de 1 metru" })
-    @Max(10000, { message: "Raza maxima este de 10000 metrii (10 km)" })
+    @Max(100000, { message: "Raza maxima este de 100 000 metrii (100 km)" })
     radius: number;
 }
