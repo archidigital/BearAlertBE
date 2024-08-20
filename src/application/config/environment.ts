@@ -13,4 +13,5 @@ export const CONFIG_POSTGRES = {
     port: parseInt(process.env.POSTGRES_PORT ?? "0")
 };
 
+export const JWT_SECRET = process.env.JWT_SECRET ?? "";
 export const EXTERNAL_JWT_SECRET = process.env.EXTERNAL_JWT_SECRET ?? "";

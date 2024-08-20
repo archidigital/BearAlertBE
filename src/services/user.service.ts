@@ -3,9 +3,11 @@ import { UserInfo, UserInfoDto } from "../business/DTO/user/user.dto";
 import { DataSource } from "typeorm";
 import { DatabaseModule } from "../database/database.module";
 import { UserModel } from "../database/models/user/user.model";
+import { sign } from "jsonwebtoken";
+import { JWT_SECRET } from "../application/config/environment";
 
 export interface IUserService {
-    upsertUserInfo(userInfo: UserInfo): Promise<string>;
+    authenticateUser(userInfo: UserInfo): Promise<string>;
     enableNotifications(userUid: string, token: string): Promise<boolean>;
     disableNotifications(userUid: string): Promise<boolean>;
     updateSettings(userUid: string, radius: number): Promise<boolean>;
@@ -20,13 +22,16 @@ export class UserService implements IUserService {
         this._dataSource = DatabaseModule.dataSource;
     }
 
-    public async upsertUserInfo(userInfo: UserInfo): Promise<string> {
+    public async authenticateUser(userInfo: UserInfo): Promise<string> {
         const user = new UserModel();
         user.DeviceID = userInfo.deviceId;
         user.OS = userInfo.os;
 
-        const test = await this._dataSource.getRepository(UserModel).upsert(user, { conflictPaths: ["DeviceID"] });
-        return test.identifiers[0].UUID;
+        const userDB = await this._dataSource.getRepository(UserModel).upsert(user, { conflictPaths: ["DeviceID"] });
+        const userUid = userDB.identifiers[0].UUID;
+
+        const authToken = sign({ userUid: userUid }, JWT_SECRET);
+        return authToken;
     }
 
     public async enableNotifications(userUid: string, token: string): Promise<boolean> {

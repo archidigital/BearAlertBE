@@ -11,6 +11,7 @@ import { UserController } from "../api/controllers/user.controller";
 import { UserService } from "../services/user.service";
 import { DeviceLogsService } from "../services/device-logs.service";
 import { WebhookController } from "../api/controllers/webhook.controller";
+import { AuthController } from "../api/controllers/auth.controller";
 
 export class AppModule {
     private _app: Application;
@@ -29,7 +30,7 @@ export class AppModule {
         this._app.use(express.urlencoded({ extended: false }));
 
         // session
-        this._app.set("trust proxy", 1);
+        this._app.set("trust proxy", 1); 
     }
 
     private async initializeDatabase(): Promise<void> {
@@ -56,7 +57,7 @@ export class AppModule {
         useExpressServer(this._app, {
             routePrefix: "/api/v1",
             controllers: [
-                BearController, UserController, WebhookController
+                AuthController, BearController, UserController, WebhookController
             ],
             defaultErrorHandler: false,
             middlewares: [CustomErrorHandler],

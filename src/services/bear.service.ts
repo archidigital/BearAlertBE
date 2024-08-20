@@ -10,7 +10,7 @@ import dayjs from "dayjs";
 
 export interface IBearService {
     findAll(body: { selectedFilter: string }): Promise<BearDto[]>;
-    create(newBear: CreateBearDto): Promise<BearDto>;
+    create(userUid: string, newBear: CreateBearDto): Promise<BearDto>;
     thumbs(userUid: string, bearUid: string, direction: "up" | "down"): Promise<RestResponseDto>;
 }
 
@@ -29,13 +29,13 @@ export class BearService implements IBearService {
         );
 
 
-    public async create(newBear: CreateBearDto): Promise<BearDto> {
+    public async create(userUid: string, newBear: CreateBearDto): Promise<BearDto> {
         const bear = new BearModel();
         bear.Description = newBear.description;
         bear.Lat = newBear.location.lat;
         bear.Lng = newBear.location.lng;
         bear.SpottedAt = new Date(newBear.dateTime);
-        bear.CreatedByUUID = newBear.userUid;
+        bear.CreatedByUUID = userUid;
 
         const bearDB = await this._dataSource.getRepository(BearModel).save(bear);
         return {
