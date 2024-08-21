@@ -15,3 +15,8 @@ export const CONFIG_POSTGRES = {
 
 export const JWT_SECRET = process.env.JWT_SECRET ?? "";
 export const EXTERNAL_JWT_SECRET = process.env.EXTERNAL_JWT_SECRET ?? "";
+
+export const AWS_CONFIG = {
+    keyId: process.env.AWS_ACCESS_KEY_ID ?? "",
+    secretKey: process.env.AWS_SECRET_ACCESS_KEY ?? ""
+};

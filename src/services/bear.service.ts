@@ -2,23 +2,26 @@ import { Between, DataSource, FindOperator } from "typeorm";
 import { BearDto, CreateBearDto } from "../business/DTO/bear/bear.dto";
 import { DatabaseModule } from "../database/database.module";
 import { BearModel } from "../database/models/bear/bear.model";
-import { Service } from "typedi";
+import { Inject, Service } from "typedi";
 import { RestResponseDto } from "../business/DTO/rest-response.dto";
 import { BearVoteModel } from "../database/models/bear/bear-votes.model";
 import dayjs from "dayjs";
+import { IS3StorageProvider } from "../providers/s3storage.provider";
 
 
 export interface IBearService {
     findAll(body: { selectedFilter: string }): Promise<BearDto[]>;
     create(userUid: string, newBear: CreateBearDto): Promise<BearDto>;
     thumbs(userUid: string, bearUid: string, direction: "up" | "down"): Promise<RestResponseDto>;
+    storeImage(bearUid: string, filePath: string): Promise<boolean>;
+    getImageUrl(bearUid: string): Promise<string | null>;
 }
 
 @Service()
 export class BearService implements IBearService {
     private _dataSource: DataSource;
 
-    constructor() {
+    constructor(@Inject("s3storageProvider") protected _s3storageProvider: IS3StorageProvider) {
         this._dataSource = DatabaseModule.dataSource;
     }
 
@@ -38,6 +41,7 @@ export class BearService implements IBearService {
         bear.CreatedByUUID = userUid;
 
         const bearDB = await this._dataSource.getRepository(BearModel).save(bear);
+
         return {
             spottedAt: bearDB.SpottedAt.toJSON(),
             description: bearDB.Description,
@@ -49,7 +53,12 @@ export class BearService implements IBearService {
             votes: {
                 up: 0,
                 down: 0
-            }
+            },
+            addedBy: {
+                name: "",
+                reputation: ""
+            },
+            hasSource: newBear.hasSource
         }
     }
 
@@ -82,7 +91,6 @@ export class BearService implements IBearService {
             } break;
         }
 
-
         const bears = await this._dataSource.getRepository(BearModel).find({
             relations: {
                 Votes: true
@@ -103,7 +111,12 @@ export class BearService implements IBearService {
             votes: {
                 up: m.Votes.filter(f => f.ThumbsUp === true).length,
                 down: m.Votes.filter(f => f.ThumbsUp === false).length
-            }
+            },
+            addedBy: {
+                name: "",
+                reputation: ""
+            },
+            hasSource: m.ImageSource != null
         }))
     }
 
@@ -127,5 +140,32 @@ export class BearService implements IBearService {
         });
 
         return { success: true }
+    }
+
+    public async storeImage(bearUid: string, filePath: string): Promise<boolean> {
+        try {
+            await this._dataSource.getRepository(BearModel).update(bearUid, {
+                ImageSource: filePath
+            });
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    public async getImageUrl(bearUid: string): Promise<string | null> {
+        const bearDB = await this._dataSource.getRepository(BearModel).findOneOrFail({
+            where: {
+                UUID: bearUid
+            },
+            select: {
+                ImageSource: true
+            }
+        });
+
+        if (bearDB.ImageSource != null) {
+            const imageUrl = await this._s3storageProvider.getFileUrl(bearDB.ImageSource);
+            return imageUrl;
+        } else return null;
     }
 }

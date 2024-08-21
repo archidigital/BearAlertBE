@@ -12,6 +12,7 @@ import { UserService } from "../services/user.service";
 import { DeviceLogsService } from "../services/device-logs.service";
 import { WebhookController } from "../api/controllers/webhook.controller";
 import { AuthController } from "../api/controllers/auth.controller";
+import { S3StorageProvider } from "../providers/s3storage.provider";
 
 export class AppModule {
     private _app: Application;
@@ -30,7 +31,7 @@ export class AppModule {
         this._app.use(express.urlencoded({ extended: false }));
 
         // session
-        this._app.set("trust proxy", 1); 
+        this._app.set("trust proxy", 1);
     }
 
     private async initializeDatabase(): Promise<void> {
@@ -47,6 +48,9 @@ export class AppModule {
 
     private injectDependencies(): void {
         useContainer(Container);
+
+        //** providers */
+        Container.set("s3storageProvider", Container.get(S3StorageProvider));
 
         //** services */
         Container.set("bearService", Container.get(BearService));

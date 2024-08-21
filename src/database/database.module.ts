@@ -10,6 +10,7 @@ import { UserAndBearVotes1724053817843 } from "./migrations/1724053817843-UserAn
 import { BearVotesUserUnique1724061142152 } from "./migrations/1724061142152-BearVotesUserUnique";
 import { BearUserUid1724062029421 } from "./migrations/1724062029421-BearUserUid";
 import { UserModelOS1724142970187 } from "./migrations/1724142970187-UserModelOS";
+import { BearImageSource1724235919539 } from "./migrations/1724235919539-BearImageSource";
 
 // https://www.postgresql.org/docs/10/errcodes-appendix.html
 export enum DBErrorCode {
@@ -32,7 +33,8 @@ export class DatabaseModule {
             UserAndBearVotes1724053817843,
             BearVotesUserUnique1724061142152,
             BearUserUid1724062029421,
-            UserModelOS1724142970187
+            UserModelOS1724142970187,
+            BearImageSource1724235919539
         ],
         logging: false,
         entities: [

@@ -12,6 +12,11 @@ export type BearDto = {
         lng: number;
     },
     spottedAt: string; // JSON date
+    addedBy: {
+        name: string,
+        reputation: string
+    },
+    hasSource: boolean;
 };
 
 export class CreateBearDto {
@@ -22,4 +27,5 @@ export class CreateBearDto {
         lng: number;
     };
     dateTime: number;
+    hasSource: boolean;
 };

@@ -30,4 +30,7 @@ export class BearModel extends BaseModel {
 
     @OneToMany(() => BearVoteModel, (vote) => vote.Bear)
     Votes: BearVoteModel[];
+
+    @Column({ nullable: true, type: "character varying" })
+    ImageSource: string | null;
 }
