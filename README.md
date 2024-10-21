@@ -52,3 +52,12 @@
 -   Connect with SSH over the server environment
 
 -   Run following node script from project path: `node bundle/seed.js`. This seeds the server database with seed configuration from `src/database/seeder-runner.ts`
+
+TODO:
+- locations webhook + alerts
+- deploy backend -> deploy app (with new urls)
+- notifications Docs:
+    - https://github.com/react-native-push-notification/ios
+    - https://medium.com/@shrineofapple/sending-ios-push-notifications-using-nodejs-020657c542cc
+    - https://rnfirebase.io/messaging/usage/ios-setup
+- anti fraudulent backend usage
